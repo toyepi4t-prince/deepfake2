@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deepfake Detective | Cyberpunk Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="lang-switcher">
+            <button onclick="switchLang('th')" id="btn-th" class="lang-btn active">TH</button>
+            <button onclick="switchLang('en')" id="btn-en" class="lang-btn">EN</button>
+        </div>
+
+        <section id="screen-device" class="screen active">
+            <div class="header-box">
+                <div class="scanner-line"></div>
+                <h1 id="title-device" class="txt-title glitch" data-text="SYSTEM SETUP">SYSTEM SETUP</h1>
+                <p id="subtitle-device" class="txt-subtitle">อุปกรณ์ปฏิบัติการของคุณ</p>
+            </div>
+            
+            <div style="text-align: center; position: relative; z-index: 999; margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button class="primary-btn" onclick="setDevice('mobile')">📱 <span id="txt-btn-mobile">มือถือ</span></button>
+                <button class="primary-btn" onclick="setDevice('ipad')">💻 <span id="txt-btn-ipad">ไอแพด</span></button>
+            </div>
+        </section>
+
+        <section id="screen-start" class="screen">
+            <div class="header-box">
+                <div class="scanner-line"></div>
+                <h1 id="title-start" class="txt-title glitch" data-text="DEEPFAKE DETECTIVE">DEEPFAKE DETECTIVE</h1>
+                <p id="subtitle-start" class="txt-subtitle">ระบบวิเคราะห์ข้อมูล: ตรวจจับภาพAI</p>
+            </div>
+            
+            <div style="text-align: center; position: relative; z-index: 999; margin-top: 30px;">
+                <button class="primary-btn txt-start-btn" onclick="startMission()">เริ่มภารกิจ</button>
+            </div>
+        </section>
+
+        <section id="screen-game" class="screen">
+            <div class="game-info">
+                <div class="stat"><span class="txt-label-time">เวลา</span>: <span id="timer">02:00</span></div>
+                <div class="stat"><span class="txt-label-score">คะแนน</span>: <span id="score-text">0/5</span></div>
+            </div>
+            
+            <div class="instruction-banner">
+                <h3 class="txt-instruction">⚠️ คำสั่งระบบ: ภาพใดคือภาพที่ถูกสร้างโดย AI?</h3>
+            </div>
+            
+            <div class="lab-workspace">
+                <div class="img-panel selectable" id="panel-a" onclick="guessAI('a')">
+                    <div class="badge txt-badge-a">ภาพ A</div>
+                    <img src="" id="img-a">
+                </div>
+                <div class="img-panel selectable" id="panel-b" onclick="guessAI('b')">
+                    <div class="badge txt-badge-b">ภาพ B</div>
+                    <img src="" id="img-b">
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <h2 id="res-status" class="txt-res-success">ภารกิจสำเร็จ</h2>
+                <h1 id="res-score">100%</h1>
+                <p id="res-msg" class="txt-res-msg">ยอดเยี่ยม! คุณคือสุดยอดนักสืบแห่งโลกดิจิทัล</p>
+                <div class="advice-box">
+                    <p class="txt-tips"><b>คำแนะนำ:</b> AI มักจะพลาดเรื่องรายละเอียดเล็กๆ เช่น พื้นหลังเบลอแปลกๆ หรือนิ้วมือที่ผิดรูป</p>
+                </div>
+                
+                <div style="text-align: center; position: relative; z-index: 999; margin-top: 20px;">
+                    <button class="primary-btn txt-restart-btn" onclick="restartMission()">เริ่มการวิเคราะห์ใหม่</button>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

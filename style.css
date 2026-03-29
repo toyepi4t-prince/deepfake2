@@ -1,0 +1,193 @@
+:root {
+    --neon-pink: #ff007f;
+    --neon-cyan: #00f3ff;
+    --neon-green: #00ff66;
+    --bg-dark: #0b0c10;
+    --text-light: #c5c6c7;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0; padding: 20px;
+    display: flex; justify-content: center;
+}
+
+#app { width: 100%; max-width: 900px; }
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* =========================================
+   สไตล์หน้าปก (Cyberpunk Splash Screen)
+========================================= */
+.header-box {
+    position: relative;
+    padding: 50px 20px;
+    border: 2px solid var(--neon-cyan);
+    background: rgba(0, 243, 255, 0.05);
+    text-align: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+.scanner-line {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--neon-pink);
+    box-shadow: 0 0 15px var(--neon-pink);
+    animation: scan 3s linear infinite;
+    opacity: 0.8;
+    z-index: 5;
+}
+@keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+
+.txt-title { 
+    color: var(--neon-cyan); 
+    text-shadow: 0 0 10px var(--neon-cyan); 
+    font-size: 3em; 
+    margin-bottom: 10px; 
+    margin-top: 0;
+    position: relative;
+    display: inline-block;
+}
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--bg-dark);
+}
+.glitch::before {
+    left: 3px; text-shadow: -2px 0 var(--neon-pink);
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+.glitch::after {
+    left: -3px; text-shadow: -2px 0 var(--neon-green);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); } 20% { clip-path: inset(60% 0 10% 0); }
+    40% { clip-path: inset(40% 0 50% 0); } 60% { clip-path: inset(80% 0 5% 0); }
+    80% { clip-path: inset(10% 0 70% 0); } 100% { clip-path: inset(30% 0 40% 0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); } 20% { clip-path: inset(30% 0 20% 0); }
+    40% { clip-path: inset(70% 0 10% 0); } 60% { clip-path: inset(20% 0 50% 0); }
+    80% { clip-path: inset(50% 0 30% 0); } 100% { clip-path: inset(5% 0 80% 0); }
+}
+
+.txt-subtitle { color: var(--text-light); margin-top: 0; margin-bottom: 0; letter-spacing: 2px;}
+
+/* =========================================
+   สไตล์ปุ่ม และ UI ทั่วไป
+========================================= */
+.lang-switcher { text-align: right; margin-bottom: 20px; }
+.lang-btn { background: transparent; border: 1px solid var(--text-light); color: var(--text-light); padding: 5px 15px; cursor: pointer; }
+.lang-btn.active { background: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); }
+
+.primary-btn {
+    background: transparent; border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
+    padding: 15px 40px; font-size: 20px; cursor: pointer; font-family: inherit; font-weight: bold;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); transition: 0.3s; 
+    display: inline-block; 
+    text-align: center;
+    letter-spacing: 1px; text-transform: uppercase;
+    position: relative;
+    z-index: 50; 
+}
+.primary-btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 25px var(--neon-cyan); transform: scale(1.05); }
+
+.game-info { display: flex; justify-content: space-between; font-size: 1.5em; color: var(--neon-pink); margin-bottom: 10px; }
+.instruction-banner { text-align: center; background: rgba(255, 255, 255, 0.1); padding: 10px; border-left: 4px solid #fff; margin-bottom: 20px; }
+.txt-instruction { margin: 0; color: #fff; font-size: 1.2em;}
+
+/* =========================================
+   ระบบกดเลือกภาพ (ดวลสายตา)
+========================================= */
+.lab-workspace { display: flex; gap: 20px; flex-wrap: wrap; }
+.img-panel { 
+    position: relative; flex: 1; min-width: 300px; 
+    border: 3px solid #333; transition: all 0.3s ease; 
+    background: #000;
+}
+.img-panel img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(20%); transition: 0.3s; }
+
+.img-panel.selectable:hover { border-color: var(--neon-cyan); cursor: pointer; transform: scale(1.02); box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); }
+.img-panel.selectable:hover img { filter: grayscale(0%); }
+
+.img-panel.correct { 
+    border: 5px solid var(--neon-green) !important; 
+    box-shadow: 0 0 40px var(--neon-green), inset 0 0 20px var(--neon-green) !important; 
+    transform: scale(1.05); z-index: 10;
+}
+.img-panel.correct img { filter: grayscale(0%); }
+
+.img-panel.wrong { 
+    border: 5px solid var(--neon-pink) !important; 
+    box-shadow: 0 0 40px var(--neon-pink), inset 0 0 20px var(--neon-pink) !important; 
+    transform: scale(1.05); z-index: 10;
+    animation: shake 0.4s ease-in-out;
+}
+.img-panel.wrong img { filter: grayscale(0%); }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) scale(1.05); }
+    25% { transform: translateX(-10px) scale(1.05); }
+    50% { transform: translateX(10px) scale(1.05); }
+    75% { transform: translateX(-10px) scale(1.05); }
+}
+
+.badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.8); padding: 5px 15px; border-left: 3px solid var(--neon-cyan); z-index: 2; font-weight: bold;}
+
+.result-card { text-align: center; margin-top: 50px; border: 1px solid var(--neon-cyan); padding: 40px; background: rgba(0, 243, 255, 0.05); box-shadow: 0 0 20px rgba(0, 243, 255, 0.1); }
+#res-score { font-size: 5em; color: var(--neon-cyan); margin: 10px 0; text-shadow: 0 0 20px var(--neon-cyan); }
+.advice-box { background: rgba(255,255,255,0.1); padding: 15px; margin: 25px 0; border-left: 4px solid var(--neon-pink); text-align: left; }
+
+/* =========================================
+   จัดการขนาดหน้าจอ มือถือ / ไอแพด
+========================================= */
+/* --- โหมดมือถือ (Mobile Mode) --- */
+#app.mobile-mode {
+    max-width: 100%;
+    padding: 5px;
+}
+#app.mobile-mode .txt-title {
+    font-size: 1.8em; 
+}
+#app.mobile-mode .primary-btn {
+    width: 100%; 
+    box-sizing: border-box;
+    padding: 12px 10px;
+    font-size: 16px;
+}
+#app.mobile-mode .lab-workspace {
+    flex-direction: column; 
+    gap: 15px;
+}
+#app.mobile-mode .img-panel {
+    min-width: 100%; 
+}
+#app.mobile-mode .game-info {
+    font-size: 1.2em; 
+}
+#app.mobile-mode #res-score {
+    font-size: 3.5em; 
+}
+#app.mobile-mode .result-card {
+    padding: 20px; 
+}
+
+/* --- โหมดไอแพด (iPad Mode) --- */
+#app.ipad-mode {
+    max-width: 800px;
+    margin: 0 auto;
+}
+#app.ipad-mode .lab-workspace {
+    flex-direction: row; 
+}
+#app.ipad-mode .primary-btn {
+    padding: 15px 40px;
+}
